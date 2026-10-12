@@ -1,0 +1,926 @@
+{
+	"info": {
+		"_postman_id": "e694662d-4dc6-4213-a377-1e4d0ff49c1f",
+		"name": "Bouc.io",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "1421361"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "01. Authorize Endpoint for Auth Code - Single Page App",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{authn.uri}}/realms/users/protocol/openid-connect/auth?response_type=code&client_id={{jwtClient}}&redirect_uri={{oauth_redirect}}&state={{oauth_state}}&code_challenge={{pkce_code_challenge}}&code_challenge_method=S256",
+							"host": [
+								"{{authn.uri}}"
+							],
+							"path": [
+								"realms",
+								"users",
+								"protocol",
+								"openid-connect",
+								"auth"
+							],
+							"query": [
+								{
+									"key": "response_type",
+									"value": "code"
+								},
+								{
+									"key": "client_id",
+									"value": "{{jwtClient}}"
+								},
+								{
+									"key": "redirect_uri",
+									"value": "{{oauth_redirect}}"
+								},
+								{
+									"key": "state",
+									"value": "{{oauth_state}}"
+								},
+								{
+									"key": "code_challenge",
+									"value": "{{pkce_code_challenge}}"
+								},
+								{
+									"key": "code_challenge_method",
+									"value": "S256"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "02. Authorize Endpoint for Access Token - Single Page App",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "client_id",
+									"value": "{{jwtClient}}",
+									"type": "text"
+								},
+								{
+									"key": "client_secret",
+									"value": "{{jwtClientSecret}}",
+									"type": "text"
+								},
+								{
+									"key": "grant_type",
+									"value": "authorization_code",
+									"type": "text"
+								},
+								{
+									"key": "code",
+									"value": "263b9d33-2e10-4483-91bd-b989edc45075.3de742e4-008d-455d-8057-eb0639b9ec1f.edae5e59-bee3-41fc-8646-f49b31bb7e93",
+									"type": "text"
+								},
+								{
+									"key": "redirect_uri",
+									"value": "{{redirect}}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{authn.uri}}/realms/users/protocol/openid-connect/token?grant_type=authorization_code&code=AUTH_CODE_HERE&redirect_uri=REDIRECT_URI&client_id=CLIENT_ID&code_verifier=CODE_VERIFIER",
+							"host": [
+								"{{authn.uri}}"
+							],
+							"path": [
+								"realms",
+								"users",
+								"protocol",
+								"openid-connect",
+								"token"
+							],
+							"query": [
+								{
+									"key": "grant_type",
+									"value": "authorization_code"
+								},
+								{
+									"key": "code",
+									"value": "AUTH_CODE_HERE"
+								},
+								{
+									"key": "redirect_uri",
+									"value": "REDIRECT_URI"
+								},
+								{
+									"key": "client_id",
+									"value": "CLIENT_ID"
+								},
+								{
+									"key": "code_verifier",
+									"value": "CODE_VERIFIER"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Authorize Endpoint - Web Server",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{authn.uri}}/realms/users/protocol/openid-connect/auth?response_type=code&client_id={{jwtClient}}&redirect_uri={{oauth_redirect}}",
+							"host": [
+								"{{authn.uri}}"
+							],
+							"path": [
+								"realms",
+								"users",
+								"protocol",
+								"openid-connect",
+								"auth"
+							],
+							"query": [
+								{
+									"key": "response_type",
+									"value": "code"
+								},
+								{
+									"key": "client_id",
+									"value": "{{jwtClient}}"
+								},
+								{
+									"key": "redirect_uri",
+									"value": "{{oauth_redirect}}"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Token Endpoint - Password - INVALID FOR BOUCIO",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = JSON.parse(responseBody);",
+									"postman.setEnvironmentVariable(\"refresh_token\", jsonData.refresh_token);",
+									"postman.setEnvironmentVariable(\"access_token\", jsonData.access_token);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "username",
+									"value": "{{test_username}}",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "{{test_password}}",
+									"type": "text"
+								},
+								{
+									"key": "client_id",
+									"value": "{{jwtClient}}",
+									"type": "text"
+								},
+								{
+									"key": "client_secret",
+									"value": "{{jwtClientSecret}}",
+									"type": "text"
+								},
+								{
+									"key": "grant_type",
+									"value": "password",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{authn.uri}}/realms/users/protocol/openid-connect/token",
+							"host": [
+								"{{authn.uri}}"
+							],
+							"path": [
+								"realms",
+								"users",
+								"protocol",
+								"openid-connect",
+								"token"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Token Introspect Endpoint",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "token",
+									"value": "{{access_token}}",
+									"type": "text"
+								},
+								{
+									"key": "client_id",
+									"value": "{{jwtClient}}",
+									"type": "text"
+								},
+								{
+									"key": "client_secrit",
+									"value": "{{jwtClientSecret}}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{authn.uri}}/realms/users/protocol/openid-connect/token/introspect",
+							"host": [
+								"{{authn.uri}}"
+							],
+							"path": [
+								"realms",
+								"users",
+								"protocol",
+								"openid-connect",
+								"token",
+								"introspect"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Access Token",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "grant_type",
+									"value": "refresh_token",
+									"type": "text"
+								},
+								{
+									"key": "client_id",
+									"value": "{{jwtClient}}",
+									"type": "text"
+								},
+								{
+									"key": "client_secret",
+									"value": "{{jwtClientSecret}}",
+									"type": "text"
+								},
+								{
+									"key": "refresh_token",
+									"value": "{{refresh_token}}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{authn.uri}}/realms/users/protocol/openid-connect/token/introspect",
+							"host": [
+								"{{authn.uri}}"
+							],
+							"path": [
+								"realms",
+								"users",
+								"protocol",
+								"openid-connect",
+								"token",
+								"introspect"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "00. OpenID Configuration Endpoint",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{authn.uri}}/realms/users/.well-known/openid-configuration",
+							"host": [
+								"{{authn.uri}}"
+							],
+							"path": [
+								"realms",
+								"users",
+								".well-known",
+								"openid-configuration"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "00. Authn User Information Endpoint",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{authn.uri}}/realms/users/protocol/openid-connect/userinfo",
+							"host": [
+								"{{authn.uri}}"
+							],
+							"path": [
+								"realms",
+								"users",
+								"protocol",
+								"openid-connect",
+								"userinfo"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "00. OAuth2 Endpoint - User Information",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{app.uri}}/oauth2/userinfo",
+							"protocol": "https",
+							"host": [
+								"{{app.uri}}"
+							],
+							"path": [
+								"oauth2",
+								"userinfo"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "00. OAuth2 Endpoint - Ping",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{app.uri}}/ping",
+							"protocol": "https",
+							"host": [
+								"{{app.uri}}"
+							],
+							"path": [
+								"ping"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "00. OAuth2 Endpoint - Ready",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{app.uri}}/ready",
+							"protocol": "https",
+							"host": [
+								"{{app.uri}}"
+							],
+							"path": [
+								"ready"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "00. OAuth2 Endpoint - Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://{{app.uri}}/metrics",
+							"protocol": "https",
+							"host": [
+								"{{app.uri}}"
+							],
+							"path": [
+								"metrics"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "noauth"
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Examples",
+			"item": [
+				{
+					"name": "Person API",
+					"item": [
+						{
+							"name": "Test API Endpoint - Post Person",
+							"protocolProfileBehavior": {
+								"disabledSystemHeaders": {}
+							},
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"firstName\": \"FN51\",\n    \"lastName\": \"LN51\",\n    \"email\": \"email51@email.na\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://{{test.api.uri}}/person/",
+									"protocol": "https",
+									"host": [
+										"{{test.api.uri}}"
+									],
+									"path": [
+										"person",
+										""
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Test API Endpoint - Get Person All",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "https://{{test.api.uri}}/person/all",
+									"protocol": "https",
+									"host": [
+										"{{test.api.uri}}"
+									],
+									"path": [
+										"person",
+										"all"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Test API Endpoint - Get A Person",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "https://{{test.api.uri}}/person/get/1",
+									"protocol": "https",
+									"host": [
+										"{{test.api.uri}}"
+									],
+									"path": [
+										"person",
+										"get",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Test API Endpoint - Delete A Person",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "https://{{test.api.uri}}/person/5",
+									"protocol": "https",
+									"host": [
+										"{{test.api.uri}}"
+									],
+									"path": [
+										"person",
+										"5"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Test API Endpoint - Version",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "https://{{test.api.uri}}/api/version",
+									"protocol": "https",
+									"host": [
+										"{{test.api.uri}}"
+									],
+									"path": [
+										"api",
+										"version"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Order API",
+					"item": [
+						{
+							"name": "Test API Endpoint - Get Order",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "https://{{test.api.uri}}/orders/1234",
+									"protocol": "https",
+									"host": [
+										"{{test.api.uri}}"
+									],
+									"path": [
+										"orders",
+										"1234"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Test API Endpoint - Get Orders",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "https://{{test.api.uri}}/orders",
+									"protocol": "https",
+									"host": [
+										"{{test.api.uri}}"
+									],
+									"path": [
+										"orders"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Test API Endpoint - Delete Order",
+							"request": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "https://{{test.api.uri}}/orders/1708202048301204",
+									"protocol": "https",
+									"host": [
+										"{{test.api.uri}}"
+									],
+									"path": [
+										"orders",
+										"1708202048301204"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Test API Endpoint - Post Order",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"id\": 23299,\n    \"sku\": \"SKU101023456999\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://{{test.api.uri}}/orders",
+									"protocol": "https",
+									"host": [
+										"{{test.api.uri}}"
+									],
+									"path": [
+										"orders"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Test API Endpoint - Update Order",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"id\": 1234,\n    \"sku\": \"SKU10102323823238\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://{{test.api.uri}}/orders/1234",
+									"protocol": "https",
+									"host": [
+										"{{test.api.uri}}"
+									],
+									"path": [
+										"orders",
+										"1234"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Ollama API",
+					"item": [
+						{
+							"name": "Test API Endpoint - Get Ollama Message",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"model\": \"llama3.2:1b\",\n  \"temperature\": 0,\n  \"maxRetries\": 2,\n  \"messages\": [\n    { \"role\": \"user\", \"content\": \"hello\" }\n  ],\n  \"stream\": true\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://{{test.api.uri}}/ollama/api/chat",
+									"protocol": "https",
+									"host": [
+										"{{test.api.uri}}"
+									],
+									"path": [
+										"ollama",
+										"api",
+										"chat"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Test API Endpoint - Pull Ollama Models",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"model\": \"llama3.2:1b\",\n  \"model\": \"gemma3:1b\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://{{test.api.uri}}/ollama/api/pull",
+									"protocol": "https",
+									"host": [
+										"{{test.api.uri}}"
+									],
+									"path": [
+										"ollama",
+										"api",
+										"pull"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Chatbot API",
+					"item": [
+						{
+							"name": "Test API Endpoint - Post Chat",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"userId\": \"user-1\",\n    \"user\": \"user-1\",\n    \"title\": \"hello title\",\n    \"messages\": \"hello\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "https://{{test.api.uri}}/chats",
+									"protocol": "https",
+									"host": [
+										"{{test.api.uri}}"
+									],
+									"path": [
+										"chats"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "oauth2",
+		"oauth2": [
+			{
+				"key": "code_verifier",
+				"value": "",
+				"type": "string"
+			},
+			{
+				"key": "authUrl",
+				"value": "https://{{authn.uri}}/realms/users/protocol/openid-connect/auth",
+				"type": "string"
+			},
+			{
+				"key": "useBrowser",
+				"value": false,
+				"type": "boolean"
+			},
+			{
+				"key": "clientSecret",
+				"value": "",
+				"type": "string"
+			},
+			{
+				"key": "redirect_uri",
+				"value": "https://oauth.pstmn.io/v1/callback",
+				"type": "string"
+			},
+			{
+				"key": "client_authentication",
+				"value": "header",
+				"type": "string"
+			},
+			{
+				"key": "grant_type",
+				"value": "authorization_code_with_pkce",
+				"type": "string"
+			},
+			{
+				"key": "accessTokenUrl",
+				"value": "https://{{authn.uri}}/realms/users/protocol/openid-connect/token",
+				"type": "string"
+			},
+			{
+				"key": "state",
+				"value": "{{oauth_state}}",
+				"type": "string"
+			},
+			{
+				"key": "tokenName",
+				"value": "Postman Token",
+				"type": "string"
+			},
+			{
+				"key": "clientId",
+				"value": "{{jwtClient}}",
+				"type": "string"
+			},
+			{
+				"key": "scope",
+				"value": "openid phone offline_access email web-origins microprofile-jwt profile address roles",
+				"type": "string"
+			},
+			{
+				"key": "addTokenTo",
+				"value": "header",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
