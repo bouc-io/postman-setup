@@ -1,0 +1,1960 @@
+{
+  "info": {
+    "_postman_id": "e694662d-4dc6-4213-a377-1e4d0ff49c1f",
+    "name": "Bouc.io",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "1421361"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "01. Authorize Endpoint for Auth Code - Single Page App",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "{{authn.uri}}/realms/users/protocol/openid-connect/auth?response_type=code&client_id={{jwtClient}}&redirect_uri={{redirect}}&state={{oauth_state}}&scope=openid profile&code_challenge={{pkce_code_challenge}}&code_challenge_method=S256",
+              "host": [
+                "{{authn.uri}}"
+              ],
+              "path": [
+                "realms",
+                "users",
+                "protocol",
+                "openid-connect",
+                "auth"
+              ],
+              "query": [
+                {
+                  "key": "response_type",
+                  "value": "code"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{jwtClient}}"
+                },
+                {
+                  "key": "redirect_uri",
+                  "value": "{{redirect}}"
+                },
+                {
+                  "key": "state",
+                  "value": "{{oauth_state}}"
+                },
+                {
+                  "key": "scope",
+                  "value": "openid profile"
+                },
+                {
+                  "key": "code_challenge",
+                  "value": "{{pkce_code_challenge}}"
+                },
+                {
+                  "key": "code_challenge_method",
+                  "value": "S256"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02. Authorize Endpoint for Access Token - Single Page App",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "authorization_code",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{jwtClient}}",
+                  "type": "text"
+                },
+                {
+                  "key": "code",
+                  "value": "PASTE_THE_CODE_FROM_THE_CALLBACK_URL",
+                  "type": "text"
+                },
+                {
+                  "key": "redirect_uri",
+                  "value": "{{redirect}}",
+                  "type": "text"
+                },
+                {
+                  "key": "code_verifier",
+                  "value": "{{pkce_code_verifier}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{authn.uri}}/realms/users/protocol/openid-connect/token",
+              "host": [
+                "{{authn.uri}}"
+              ],
+              "path": [
+                "realms",
+                "users",
+                "protocol",
+                "openid-connect",
+                "token"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.environment.set(\"access_token\", body.access_token);",
+                  "pm.environment.set(\"refresh_token\", body.refresh_token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Refresh Access Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "refresh_token",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{jwtClient}}",
+                  "type": "text"
+                },
+                {
+                  "key": "refresh_token",
+                  "value": "{{refresh_token}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{authn.uri}}/realms/users/protocol/openid-connect/token",
+              "host": [
+                "{{authn.uri}}"
+              ],
+              "path": [
+                "realms",
+                "users",
+                "protocol",
+                "openid-connect",
+                "token"
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();",
+                  "pm.environment.set(\"access_token\", body.access_token);",
+                  "pm.environment.set(\"refresh_token\", body.refresh_token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "00. OpenID Configuration Endpoint",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{authn.uri}}/realms/users/.well-known/openid-configuration",
+              "host": [
+                "{{authn.uri}}"
+              ],
+              "path": [
+                "realms",
+                "users",
+                ".well-known",
+                "openid-configuration"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "00. Authn User Information Endpoint",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{authn.uri}}/realms/users/protocol/openid-connect/userinfo",
+              "host": [
+                "{{authn.uri}}"
+              ],
+              "path": [
+                "realms",
+                "users",
+                "protocol",
+                "openid-connect",
+                "userinfo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "00. OAuth2 Endpoint - User Information",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/oauth2/userinfo",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "oauth2",
+                "userinfo"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "00. OAuth2 Endpoint - Ping",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/ping",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "ping"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "00. OAuth2 Endpoint - Ready",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/ready",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "ready"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "noauth"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": {},
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chatbot via Agent API",
+      "item": [
+        {
+          "name": "Get Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/chats/health",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "chats",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Chat",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Test Chat #44\",\n    \"model_id\": \"qwen3.5:2b\",\n    \"summary\": \"This is a test chat. #77\",\n    \"username\": \"piuser-1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/chats",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "chats"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Chats",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/chats?page=1&limit=20&sort=updated_at&order=desc",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "chats"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "sort",
+                  "value": "updated_at"
+                },
+                {
+                  "key": "order",
+                  "value": "desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "api-docs",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/api-docs",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "api-docs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Chat By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/chats/555f2f2e-192f-4b07-94de-7aae39f4179c",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "chats",
+                "555f2f2e-192f-4b07-94de-7aae39f4179c"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Chat",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Updated Test Chat\",\n    \"summary\": \"This is an updated test chat. 2\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/chats/280702fb-fd39-4414-a555-58c2dfa72561",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "chats",
+                "280702fb-fd39-4414-a555-58c2dfa72561"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Chat",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/chats/cfb08aff-62e5-4ade-9548-0f1d9866bf33",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "chats",
+                "cfb08aff-62e5-4ade-9548-0f1d9866bf33"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Message",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"role\": \"user\",\n    \"content\": \"Hello, world! 24 24\",\n    \"user_id\": \"piuser-1\",\n    \"model_id\": \"qwen3.5:2b\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/chats/23974f80-1c2e-4e0b-ae84-d324dc9e5331/messages",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "chats",
+                "23974f80-1c2e-4e0b-ae84-d324dc9e5331",
+                "messages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Message Stream",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"role\": \"user\",\n    \"content\": \"Hello, world! 24 24\",\n    \"user_id\": \"piuser-1\",\n    \"model_id\": \"qwen3.5:2b\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/chats/23974f80-1c2e-4e0b-ae84-d324dc9e5331/stream",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "chats",
+                "23974f80-1c2e-4e0b-ae84-d324dc9e5331",
+                "stream"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/chats/555f2f2e-192f-4b07-94de-7aae39f4179c/messages",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "chats",
+                "555f2f2e-192f-4b07-94de-7aae39f4179c",
+                "messages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Message By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/chats/280702fb-fd39-4414-a555-58c2dfa72561/messages/14335ec4-b8d2-4678-8000-140dd3eac6b3",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "chats",
+                "280702fb-fd39-4414-a555-58c2dfa72561",
+                "messages",
+                "14335ec4-b8d2-4678-8000-140dd3eac6b3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Message",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"content\": \"Updated hello, world! 23 23\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/chats/280702fb-fd39-4414-a555-58c2dfa72561/messages/9190c3b9-da90-447b-8535-471a68f9bade",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "chats",
+                "280702fb-fd39-4414-a555-58c2dfa72561",
+                "messages",
+                "9190c3b9-da90-447b-8535-471a68f9bade"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Message",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/chats/cfb08aff-62e5-4ade-9548-0f1d9866bf33/messages/9",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "chats",
+                "cfb08aff-62e5-4ade-9548-0f1d9866bf33",
+                "messages",
+                "9"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Memory API",
+      "item": [
+        {
+          "name": "Get Memories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/memories",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "memories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Memories by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/memories/d3a201d7-16b6-4d5a-adce-87d1f3f6fda2",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "memories",
+                "d3a201d7-16b6-4d5a-adce-87d1f3f6fda2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Memories",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"V2: Act as a senior developer mentor, providing constructive feedback and explaining the reasoning behind suggestions.\",\n  \"category\": \"persona\",\n  \"importance\": \"critical\",\n  \"tags\": [\"role\", \"mentoring\"],\n  \"metadata\": {\n    \"source_assignment_id\": \"uuid\",\n    \"source_message_id\": \"uuid\",\n    \"source_type\": \"manual\"\n  },\n  \"distillation_model\": \"qwen3.5:2b\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/memories",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "memories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Memories",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/memories/607f10f2-1d0a-4ecc-9b6f-d57d1d0c1292",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "memories",
+                "607f10f2-1d0a-4ecc-9b6f-d57d1d0c1292"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Memories",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": true,\n  \"content\": \"Updated memory content\",\n  \"category\": \"preference\",\n  \"importance\": \"high\",\n  \"tags\": [\"role\", \"mentoring\", \"new\", \"tags\"]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/memories/12d091c7-558b-47d3-9b47-9a24c34d8330",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "memories",
+                "12d091c7-558b-47d3-9b47-9a24c34d8330"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Memories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/memories?category=persona",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "memories"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "persona"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Semantic Search Memories",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"What programming languages does the user know?\",\n  \"limit\": 10,\n  \"min_relevance\": 0.7,\n  \"filters\": {\n    \"types\": [\"preference\", \"skill\"],\n    \"tags\": [\"programming\"]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/memories/search",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "memories",
+                "search"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Memories Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/memories/stats",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "memories",
+                "stats"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Distill Memory",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"source\": {\n    \"type\": \"chat\",\n    // \"type\": \"agent\",\n    \"id\": \"8e5f7baf-18eb-48e5-a143-15e0003e0295\"\n  },\n  \"metadata\": {\n    \"user_id\": \"piuser-1\",\n    \"timestamp\": \"2026-03-03T10:00:00Z\"\n  },\n  \"options\": {\n    \"max_memories\": 5\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/distill",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "distill"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Agent API",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/health",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Assignments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments?page=1&limit=20&sort=updated_at&order=desc",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "sort",
+                  "value": "updated_at"
+                },
+                {
+                  "key": "order",
+                  "value": "desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Prompts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/prompts",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "prompts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Prompts Rendered",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/prompts/executor.system/rendered",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "prompts",
+                "executor.system",
+                "rendered"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Prompts Rendered Template",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/prompts/executor.system",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "prompts",
+                "executor.system"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Promptset",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/promptset",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "promptset"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Assignments by ID Copy",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/b0e673bb-633b-4c7d-b605-82d5139e8404",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "b0e673bb-633b-4c7d-b605-82d5139e8404"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Assignment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"New assignments WITH runs... #22\",\n  \"metadata\": {\n    \"tags\": [\"research\", \"test\"],\n    \"context\": \"Product development\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Assignment by ID",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated title to #1\",\n  \"metadata\": {\n    \"starred\": true\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/59cbda75-3cf4-46be-86a5-d5c4e112545c",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "59cbda75-3cf4-46be-86a5-d5c4e112545c"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Archive Assignments",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/59cbda75-3cf4-46be-86a5-d5c4e112545c/archive",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "59cbda75-3cf4-46be-86a5-d5c4e112545c",
+                "archive"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unarchive Assignments",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/59cbda75-3cf4-46be-86a5-d5c4e112545c/unarchive",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "59cbda75-3cf4-46be-86a5-d5c4e112545c",
+                "unarchive"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Assignments",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/59cbda75-3cf4-46be-86a5-d5c4e112545c",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "59cbda75-3cf4-46be-86a5-d5c4e112545c"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Messages",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/b0e673bb-633b-4c7d-b605-82d5139e8404/messages",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "b0e673bb-633b-4c7d-b605-82d5139e8404",
+                "messages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Messages",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"user\",\n  \"content\": \"Design a test API in JSON simple and short\",\n  \"metadata\": {\n    \"client_id\": \"web-ui-v1\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/2f6528a9-02b7-4f48-b374-a5fd3c9ce6b3/messages",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "2f6528a9-02b7-4f48-b374-a5fd3c9ce6b3",
+                "messages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Messages",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"What's the weather like?\",\n  \"metadata\": {\n    \"client_id\": \"web-ui-v1\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/6059fb3d-6faa-4b99-8679-64ce33947ca7/messages/5298ddee-9184-4c68-9680-93f8ad9a1e69",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "6059fb3d-6faa-4b99-8679-64ce33947ca7",
+                "messages",
+                "5298ddee-9184-4c68-9680-93f8ad9a1e69"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Runs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/b0e673bb-633b-4c7d-b605-82d5139e8404/runs",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "b0e673bb-633b-4c7d-b605-82d5139e8404",
+                "runs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Runs by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/b0e673bb-633b-4c7d-b605-82d5139e8404/runs/827e9d7c-e0e8-4845-98e3-3a4896789dcc",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "b0e673bb-633b-4c7d-b605-82d5139e8404",
+                "runs",
+                "827e9d7c-e0e8-4845-98e3-3a4896789dcc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Runs",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agent_id\": \"default\",\n  \"trigger_message_id\": \"d89d3b8b-fd7e-45db-a517-4492dc5812a1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/de9ca15c-ad22-4205-b74c-b9d56544ef12/runs",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "de9ca15c-ad22-4205-b74c-b9d56544ef12",
+                "runs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel Runs",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/08b2b48d-933f-48ba-99a3-1e85599693af/runs/3d3ab238-5a4d-4dc5-9a93-ef00c4ee2de9/cancel",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "08b2b48d-933f-48ba-99a3-1e85599693af",
+                "runs",
+                "3d3ab238-5a4d-4dc5-9a93-ef00c4ee2de9",
+                "cancel"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Runs Stream",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/assignments/b0e673bb-633b-4c7d-b605-82d5139e8404/runs/827e9d7c-e0e8-4845-98e3-3a4896789dcc/stream",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "assignments",
+                "b0e673bb-633b-4c7d-b605-82d5139e8404",
+                "runs",
+                "827e9d7c-e0e8-4845-98e3-3a4896789dcc",
+                "stream"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Tools",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/tools",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "tools"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ollama API",
+      "item": [
+        {
+          "name": "Get Ollama Message",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  //\"model\": \"llama3.2:1b\",\n  //\"model\": \"qwen3:0.6b\",\n  // \"model\": \"mistral-nemo:12b\",\n  //\"model\": \"qwen3:8b\",\n  \"model\": \"ministral-3:3b\",\n  \"temperature\": 0,\n  \"maxRetries\": 2,\n  \"messages\": [\n    { \"role\": \"user\", \"content\": \"hi\" }\n  ],\n  \"stream\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/ollama/api/chat",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "ollama",
+                "api",
+                "chat"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pull Ollama Models",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "//{\n//  \"model\": \"gpt-oss:20b\"\n//}\n//{\n//  \"model\": \"gemma3n:e2b\"\n//}\n//{\n//  \"model\": \"mistral-nemo:12b\"\n//}\n//{\n//  \"model\": \"qwen3:0.6b\"\n//}\n{\n  \"model\": \"qwen3.5:2b\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/ollama/api/pull",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "ollama",
+                "api",
+                "pull"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin API",
+      "item": [
+        {
+          "name": "Get System Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/admin/system/health",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "admin",
+                "system",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get LLM Providers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/admin/llm-providers",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "admin",
+                "llm-providers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Instructions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/admin/instructions",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "admin",
+                "instructions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get LLM Assignments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/admin/llm-assignments",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "admin",
+                "llm-assignments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Organizations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/admin/organizations",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "admin",
+                "organizations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Organizations by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/admin/organizations/a0000000-0000-4000-8000-000000000001",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "admin",
+                "organizations",
+                "a0000000-0000-4000-8000-000000000001"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Org Members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/admin/organizations/a0000000-0000-4000-8000-000000000001/members",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "admin",
+                "organizations",
+                "a0000000-0000-4000-8000-000000000001",
+                "members"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Org Member",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"user_id\": \"piuser-1\",\n    \"role\": \"owner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{test.api.uri}}/v1/admin/organizations/a0000000-0000-4000-8000-000000000001/members/36487a4e-0ca7-4e0b-9a03-1b336d372241",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "admin",
+                "organizations",
+                "a0000000-0000-4000-8000-000000000001",
+                "members",
+                "36487a4e-0ca7-4e0b-9a03-1b336d372241"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Config Instructions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/config/instructions",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "config",
+                "instructions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Config LLM Assignments - Chatbot",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/config/llm-assignment/chatbot",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "config",
+                "llm-assignment",
+                "chatbot"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Config LLM Assignments - Agent-Planning",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/config/llm-assignment/agent_plan",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "config",
+                "llm-assignment",
+                "agent_plan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Config LLM Assignments - Agent-Execution",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/config/llm-assignment/agent_execution",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "config",
+                "llm-assignment",
+                "agent_execution"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Config LLM Assignments - Memory-Distiller",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/config/llm-assignment/memory_distiller",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "config",
+                "llm-assignment",
+                "memory_distiller"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Config LLM Assignments - Memory Embedding",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/config/llm-assignment/memory_embedding",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "config",
+                "llm-assignment",
+                "memory_embedding"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Portal API",
+      "item": [
+        {
+          "name": "Get Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/portal/health",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "portal",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Instructions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/portal/instructions",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "portal",
+                "instructions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Subscriptions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/portal/billings/subscription",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "portal",
+                "billings",
+                "subscription"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Payments Method",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/portal/payments",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "portal",
+                "payments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Invoices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/portal/billings/invoices",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "portal",
+                "billings",
+                "invoices"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Config Instructions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{test.api.uri}}/v1/portal/config/instructions",
+              "host": [
+                "{{test.api.uri}}"
+              ],
+              "path": [
+                "v1",
+                "portal",
+                "config",
+                "instructions"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "api-docs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{test.api.uri}}/v1/api-docs/openapi.json",
+          "host": [
+            "{{test.api.uri}}"
+          ],
+          "path": [
+            "v1",
+            "api-docs",
+            "openapi.json"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "oauth2",
+    "oauth2": [
+      {
+        "key": "clientId",
+        "value": "{{jwtClient}}",
+        "type": "string"
+      },
+      {
+        "key": "accessTokenUrl",
+        "value": "{{authn.uri}}/realms/users/protocol/openid-connect/token",
+        "type": "string"
+      },
+      {
+        "key": "authUrl",
+        "value": "{{authn.uri}}/realms/users/protocol/openid-connect/auth",
+        "type": "string"
+      },
+      {
+        "key": "tokenName",
+        "value": "Postman Token",
+        "type": "string"
+      },
+      {
+        "key": "addTokenTo",
+        "value": "header",
+        "type": "string"
+      },
+      {
+        "key": "code_verifier",
+        "value": "",
+        "type": "string"
+      },
+      {
+        "key": "clientSecret",
+        "value": "",
+        "type": "string"
+      },
+      {
+        "key": "scope",
+        "value": "openid profile",
+        "type": "string"
+      },
+      {
+        "key": "state",
+        "value": "{{oauth_state}}",
+        "type": "string"
+      },
+      {
+        "key": "client_authentication",
+        "value": "body",
+        "type": "string"
+      },
+      {
+        "key": "redirect_uri",
+        "value": "{{redirect}}",
+        "type": "string"
+      },
+      {
+        "key": "grant_type",
+        "value": "authorization_code_with_pkce",
+        "type": "string"
+      },
+      {
+        "key": "useBrowser",
+        "value": false,
+        "type": "boolean"
+      },
+      {
+        "key": "id",
+        "value": "collection/e694662d-4dc6-4213-a377-1e4d0ff49c1f/11f4ac8e-eaba-431d-8211-ad55722742d6",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
